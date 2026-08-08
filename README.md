@@ -1,5 +1,7 @@
 # unity-mcp-cli
 
+English | [简体中文](README.zh-CN.md)
+
 `unity-mcp-cli` is a stable, scriptable command line interface for Unity. It starts an
 MCP Server as an explicit subprocess and exposes both stable Unity commands and the full
 dynamic MCP tools, resources, and prompts surface.
