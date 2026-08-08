@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity MCP CLI"
+  short_description: "Control live Unity Editors through unity-mcp-cli"
+  default_prompt: "Use $unity-mcp-cli to inspect and control the connected Unity Editor safely."

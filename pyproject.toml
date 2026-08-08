@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unity-mcp-cli"
+version = "0.1.0"
+description = "Stable, scriptable Unity CLI backed by MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "unity-mcp-cli contributors" }]
+dependencies = [
+  "mcp>=1.26,<2",
+  "platformdirs>=4,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.3,<2",
+  "pyinstaller>=6.15,<7",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+unity-mcp-cli = "unity_mcp_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unity_mcp_cli"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

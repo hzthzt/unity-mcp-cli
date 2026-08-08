@@ -1,0 +1,15 @@
+{
+  "continueOnError": false,
+  "commands": [
+    {
+      "command": "scene.hierarchy",
+      "arguments": {}
+    },
+    {
+      "command": "manage_scene",
+      "arguments": {
+        "action": "get_active"
+      }
+    }
+  ]
+}

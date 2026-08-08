@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "unity-mcp-cli/schema@1",
+  "cliVersion": "0.1.0",
+  "globalOptions": {
+    "profile": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "instance": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "text",
+        "json"
+      ],
+      "default": "text"
+    },
+    "timeout": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 30
+    },
+    "verify": {
+      "type": "boolean",
+      "default": false
+    },
+    "dryRun": {
+      "type": "boolean",
+      "default": false
+    },
+    "session": {
+      "type": "string"
+    }
+  },
+  "stableCommands": [
+    {
+      "id": "scene.hierarchy",
+      "description": "Read the active scene hierarchy.",
+      "sideEffects": "read",
+      "requiresEditor": true,
+      "arguments": {},
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli scene hierarchy --format json"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_scene"
+      }
+    },
+    {
+      "id": "scene.load",
+      "description": "Load a Unity scene by asset path.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "path": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli scene load --path Assets/Scenes/Main.unity"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_scene"
+      }
+    },
+    {
+      "id": "scene.save",
+      "description": "Save the active Unity scene.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {},
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli scene save"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_scene"
+      }
+    },
+    {
+      "id": "gameobject.find",
+      "description": "Find GameObjects by name.",
+      "sideEffects": "read",
+      "requiresEditor": true,
+      "arguments": {
+        "name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli gameobject find --name Player"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "find_gameobjects"
+      }
+    },
+    {
+      "id": "gameobject.create",
+      "description": "Create a GameObject.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli gameobject create --name Player"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_gameobject"
+      }
+    },
+    {
+      "id": "gameobject.delete",
+      "description": "Delete a GameObject by name, path, or instance ID.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli gameobject delete --id 12345"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_gameobject"
+      }
+    },
+    {
+      "id": "asset.search",
+      "description": "Search Unity assets using an AssetDatabase query.",
+      "sideEffects": "read",
+      "requiresEditor": true,
+      "arguments": {
+        "query": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli asset search --query t:Material"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_asset"
+      }
+    },
+    {
+      "id": "asset.import",
+      "description": "Import an asset path into Unity.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "path": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli asset import --path Assets/Models/Ship.fbx"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_asset"
+      }
+    },
+    {
+      "id": "editor.play",
+      "description": "Enter Play Mode.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {},
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli editor play"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_editor"
+      }
+    },
+    {
+      "id": "editor.pause",
+      "description": "Pause Play Mode.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {},
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli editor pause"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_editor"
+      }
+    },
+    {
+      "id": "editor.stop",
+      "description": "Exit Play Mode.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {},
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli editor stop"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_editor"
+      }
+    },
+    {
+      "id": "tests.run",
+      "description": "Start Unity EditMode or PlayMode tests.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "edit",
+            "play"
+          ],
+          "default": "edit"
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli tests run --mode edit"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "run_tests"
+      }
+    },
+    {
+      "id": "build.run",
+      "description": "Start a Unity player build.",
+      "sideEffects": "write",
+      "requiresEditor": true,
+      "arguments": {
+        "target": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "examples": [
+        "unity-mcp-cli build run --target windows64"
+      ],
+      "source": {
+        "kind": "adapter",
+        "tool": "manage_build"
+      }
+    }
+  ],
+  "dynamicSurfaces": {
+    "tools": [
+      "commands list",
+      "commands search",
+      "commands describe",
+      "invoke"
+    ],
+    "resources": [
+      "resources list",
+      "resources templates",
+      "resources read"
+    ],
+    "prompts": [
+      "prompts list",
+      "prompts get"
+    ]
+  },
+  "exitCodes": {
+    "SUCCESS": 0,
+    "USAGE": 1,
+    "INSTANCE": 2,
+    "MCP": 3,
+    "UNITY": 4,
+    "TIMEOUT": 5,
+    "BATCH": 6
+  }
+}
