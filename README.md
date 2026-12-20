@@ -201,3 +201,7 @@ and logs are stored in the platform user runtime directory.
 | 4 | Unity tool failure |
 | 5 | Timeout |
 | 6 | Batch partially failed |
+
+## License
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)

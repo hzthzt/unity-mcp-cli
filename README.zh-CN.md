@@ -197,3 +197,7 @@ unity-mcp-cli session stop editor-work
 | 4 | Unity 工具执行失败 |
 | 5 | 超时 |
 | 6 | 批处理部分失败 |
+
+## 许可证
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
